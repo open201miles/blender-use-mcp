@@ -4,6 +4,10 @@ All notable changes to `ellmos-blender-use-mcp` are tracked here.
 
 ## [Unreleased]
 
+### Security Hygiene (2026-12-14)
+- **Lockfile security refresh (`package-lock.json` via `npm audit fix`):** `cross-spawn` `7.0.6 -> 7.1.2` (GHSA-ghv9-86vm-4v8m and two related advisories; within the declared `^7.0.5` range, no API or version change). `npm audit` reports 0 vulnerabilities afterwards.
+- **Conduct contact:** `CODE_OF_CONDUCT.md` (EN/DE) no longer names the undeliverable mailboxes; reports use a detail-free contact request issue. The parity test asserts the new wording. Older changelog entries stay historical.
+
 ### Discoverability, Visual Pipeline Preview, LLM Onboarding & Policy Alignment (Pfad B) (2026-11-14)
 - **LLM Onboarding & Skill Cross-Links (P-022):** Added copyable `Install with your LLM` / `Mit deinem LLM installieren` prompt blocks in Section 13 of `README.md` and `README_de.md`, linked `SKILL.md` and `llm.txt` in Section 17 (`LLM Context Index`) and `llms.txt`, and refreshed verification timestamps (`2026-11-14`).
 - **4-View Pipeline Preview Asset (`assets/four-view-preview.svg`):** Added a dark-mode vector diagram illustrating the Front, Side, Top, and Perspective inspection passes alongside JSON telemetry and runtime guardrails, embedded in Section 8 of both `README.md` and `README_de.md` (with full German parity for the 4-view rationale).
