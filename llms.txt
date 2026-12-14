@@ -28,20 +28,23 @@ It is useful for CI-style, one-shot asset verification in an asset pipeline. It 
 ## Install
 
 ```bash
-npx -y ellmos-blender-use-mcp --version
-npx -y ellmos-blender-use-mcp --help
+npx -y ellmos-blender-use-mcp   # starts the MCP stdio server (package bin: ellmos-blender-use)
 ```
 
 or install from source:
 
 ```bash
 git clone https://github.com/open201miles/blender-use-mcp.git
-cd ellmos-blender-use-mcp
+cd blender-use-mcp
 npm install
 npm run build
 npm test
 node src/index.js --version
+node src/index.js --help
 ```
+
+`--version` and `--help` exist in the source tree; the published npm release `0.1.0-alpha.10` predates them,
+so `npx -y ellmos-blender-use-mcp --version` would start the server instead of printing the version.
 
 ## Target Personas
 
@@ -115,6 +118,6 @@ This software is provided free of charge without consideration (Gefälligkeit). 
 
 ## Install with your LLM
 Paste into Claude Desktop, Cursor, or any MCP-capable assistant:
-> Read `llms.txt` and `SKILL.md` for `ellmos-blender-use-mcp` (`npx -y ellmos-blender-use-mcp`), configure the `blender-use` MCP server (set `BLENDER_EXE` if needed), and verify Blender discovery with `blender_locate` (CLI check: `npx -y ellmos-blender-use-mcp --version`).
+> Read `llms.txt` and `SKILL.md` for `ellmos-blender-use-mcp` (`npx -y ellmos-blender-use-mcp`), configure the `blender-use` MCP server (set `BLENDER_EXE` if needed), and verify Blender discovery with `blender_locate` (CLI check from a source checkout: `node src/index.js --version`).
 
 ## Last-checked: 2026-11-26

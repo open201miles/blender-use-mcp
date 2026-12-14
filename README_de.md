@@ -555,7 +555,7 @@ Der Server setzt 10 Architektur- und Laufzeit-Invarianten durch:
 
 ```bash
 git clone https://github.com/open201miles/blender-use-mcp.git
-cd ellmos-blender-use-mcp
+cd blender-use-mcp
 npm install
 npm run build
 node src/index.js
@@ -580,7 +580,7 @@ Kopiere diesen Prompt in deinen KI-Assistenten (Claude Desktop, Cursor, Claude C
 
 ```text
 Lies https://raw.githubusercontent.com/open201miles/blender-use-mcp/main/llms.txt und SKILL.md (Einstieg: llm.txt).
-Richte den MCP-Server "blender-use" mit `npx -y ellmos-blender-use-mcp` ein (setze bei Bedarf BLENDER_EXE) und prüfe die Erkennung mit `blender_locate` (CLI-Check: `npx -y ellmos-blender-use-mcp --version`).
+Richte den MCP-Server "blender-use" mit `npx -y ellmos-blender-use-mcp` ein (setze bei Bedarf BLENDER_EXE) und prüfe die Erkennung mit `blender_locate` (CLI-Check aus einem Quell-Checkout: `node src/index.js --version`; das npm-Paket startet sein einziges Bin `ellmos-blender-use`).
 ```
 
 ---

@@ -47,8 +47,8 @@
 If you discover a potential security issue in `ellmos-blender-use-mcp`:
 
 1. Never put vulnerability details, proof-of-concept code, or affected paths into a public issue, pull request, or discussion.
-2. Preferred channel: GitHub Security Advisories / Private Vulnerability Reporting at [https://github.com/ellmos-ai/ellmos-blender-use-mcp/security/advisories/new](https://github.com/ellmos-ai/ellmos-blender-use-mcp/security/advisories/new). This form only works while private reporting is enabled for the repository.
-3. If that form is unavailable, open a public issue titled `Security contact request` at [https://github.com/ellmos-ai/ellmos-blender-use-mcp/issues/new](https://github.com/ellmos-ai/ellmos-blender-use-mcp/issues/new) **without any details**. A maintainer then arranges a private channel with you.
+2. Preferred channel: GitHub Security Advisories / Private Vulnerability Reporting at [https://github.com/open201miles/blender-use-mcp/security/advisories/new](https://github.com/open201miles/blender-use-mcp/security/advisories/new). This form only works while private reporting is enabled for the repository.
+3. If that form is unavailable, open a public issue titled `Security contact request` at [https://github.com/open201miles/blender-use-mcp/issues/new?title=Security%20contact%20request](https://github.com/open201miles/blender-use-mcp/issues/new?title=Security%20contact%20request) **without any details**. A maintainer then arranges a private channel with you.
 4. In the private channel, provide a clear description of the vulnerability, steps to reproduce, and potential impact.
 5. Response targets (`INV-SLA-10`) are best-effort goals of a volunteer-maintained project, not a contractual guarantee: acknowledgment within 48 hours, a preliminary assessment within 5 business days, and remediation of confirmed vulnerabilities within 30 calendar days.
 
@@ -90,8 +90,8 @@ If you discover a potential security issue in `ellmos-blender-use-mcp`:
 Sollten Sie eine Sicherheitslücke entdecken:
 
 1. Schreiben Sie niemals Details, Proof-of-Concept-Code oder betroffene Pfade in ein öffentliches Issue, einen Pull Request oder eine Diskussion.
-2. Bevorzugter Weg: GitHub Security Advisories / Private Vulnerability Reporting unter [https://github.com/ellmos-ai/ellmos-blender-use-mcp/security/advisories/new](https://github.com/ellmos-ai/ellmos-blender-use-mcp/security/advisories/new). Das Formular funktioniert nur, solange private Meldungen für das Repository aktiviert sind.
-3. Ist das Formular nicht verfügbar, eröffnen Sie unter [https://github.com/ellmos-ai/ellmos-blender-use-mcp/issues/new](https://github.com/ellmos-ai/ellmos-blender-use-mcp/issues/new) ein öffentliches Issue mit dem Titel `Security contact request` **ohne jegliche Details**. Ein Maintainer vereinbart dann einen privaten Kanal mit Ihnen.
+2. Bevorzugter Weg: GitHub Security Advisories / Private Vulnerability Reporting unter [https://github.com/open201miles/blender-use-mcp/security/advisories/new](https://github.com/open201miles/blender-use-mcp/security/advisories/new). Das Formular funktioniert nur, solange private Meldungen für das Repository aktiviert sind.
+3. Ist das Formular nicht verfügbar, eröffnen Sie unter [https://github.com/open201miles/blender-use-mcp/issues/new?title=Security%20contact%20request](https://github.com/open201miles/blender-use-mcp/issues/new?title=Security%20contact%20request) ein öffentliches Issue mit dem Titel `Security contact request` **ohne jegliche Details**. Ein Maintainer vereinbart dann einen privaten Kanal mit Ihnen.
 4. Beschreiben Sie im privaten Kanal die Sicherheitslücke, die Schritte zur Reproduktion und die möglichen Auswirkungen.
 5. Die Reaktionsziele (`INV-SLA-10`) sind Richtwerte eines ehrenamtlich gepflegten Projekts und keine vertragliche Zusage: Eingangsbestätigung innerhalb von 48 Stunden, Ersteinschätzung innerhalb von 5 Werktagen, Behebung bestätigter Sicherheitslücken innerhalb von 30 Kalendertagen.
 

@@ -555,7 +555,7 @@ The server enforces 10 architectural and runtime invariants to guarantee privacy
 
 ```bash
 git clone https://github.com/open201miles/blender-use-mcp.git
-cd ellmos-blender-use-mcp
+cd blender-use-mcp
 npm install
 npm run build
 node src/index.js
@@ -580,7 +580,7 @@ Copy this prompt into your AI coding assistant (Claude Desktop, Cursor, Claude C
 
 ```text
 Inspect https://raw.githubusercontent.com/open201miles/blender-use-mcp/main/llms.txt and SKILL.md (index: llm.txt).
-Configure the "blender-use" MCP server using `npx -y ellmos-blender-use-mcp` (or set BLENDER_EXE if needed) and verify discovery by calling `blender_locate` (CLI smoke check: `npx -y ellmos-blender-use-mcp --version`).
+Configure the "blender-use" MCP server using `npx -y ellmos-blender-use-mcp` (or set BLENDER_EXE if needed) and verify discovery by calling `blender_locate` (CLI smoke check from a source checkout: `node src/index.js --version`; the npm package runs its single bin `ellmos-blender-use`).
 ```
 
 ---
