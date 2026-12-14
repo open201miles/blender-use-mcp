@@ -4,6 +4,10 @@ All notable changes to `ellmos-blender-use-mcp` are tracked here.
 
 ## [Unreleased]
 
+### Security Hygiene (2026-12-14)
+- **Lockfile security refresh (`package-lock.json` via `npm audit fix`):** `cross-spawn` `7.0.6 -> 7.1.2` (GHSA-ghv9-86vm-4v8m and two related advisories; within the declared `^7.0.5` range, no API or version change). `npm audit` reports 0 vulnerabilities afterwards.
+- **Conduct contact:** `CODE_OF_CONDUCT.md` (EN/DE) no longer names the undeliverable mailboxes; reports use a detail-free contact request issue. The parity test asserts the new wording. Older changelog entries stay historical.
+
 ### Technical Hygiene, CI Matrix Hardening, CLI Flags, Privacy Gate & Contract Tests (Pfad A) (2026-11-26)
 - **Privacy Gate Remediation (`repo_privacy_gate` Exit 0):** Generalized historical host-scoped device tokens in `CHANGELOG.md` and `test/manifest-parity.test.js` so repository-wide privacy scans pass cleanly while preserving `.gitignore` sync-conflict coverage.
 - **CLI Flag Parity (`src/index.js`):** Added non-blocking `--version` / `-v` and `--help` / `-h` flags before MCP stdio transport initialization so documented CLI smoke commands (`npx -y ellmos-blender-use-mcp --version`) exit cleanly with `0.1.0-alpha.10`.

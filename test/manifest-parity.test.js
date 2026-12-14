@@ -66,7 +66,9 @@ const conduct = readFileSync(path.join(root, "CODE_OF_CONDUCT.md"), "utf8");
 assert.ok(conduct.includes("## English"), "CODE_OF_CONDUCT.md missing English section");
 assert.ok(conduct.includes("## Deutsch"), "CODE_OF_CONDUCT.md missing Deutsch section");
 assert.ok(conduct.includes("Contributor Covenant v2.1"), "CODE_OF_CONDUCT.md missing Contributor Covenant v2.1");
-assert.ok(conduct.includes("support@lukasgeiger.com"), "CODE_OF_CONDUCT.md missing support contact");
+// The former conduct mailboxes are undeliverable; the detail-free contact request replaces them (EN + DE).
+assert.ok(!conduct.includes("support@lukasgeiger.com") && !conduct.includes("conduct@ellmos.ai"), "CODE_OF_CONDUCT.md must not name undeliverable mailboxes");
+assert.strictEqual(conduct.split("title=Conduct%20contact%20request").length - 1, 2, "CODE_OF_CONDUCT.md needs the detail-free contact request in both languages");
 
 // 4d. llm.txt and SKILL.md agent guidance parity (P-022)
 assert.ok(pkg.files.includes("llm.txt"), "llm.txt must be included in package.json files");
