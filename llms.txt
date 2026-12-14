@@ -28,18 +28,23 @@ It is useful for CI-style, one-shot asset verification in an asset pipeline. It 
 ## Install
 
 ```bash
-npx -y ellmos-blender-use-mcp
+npx -y ellmos-blender-use-mcp   # starts the MCP stdio server (package bin: ellmos-blender-use)
 ```
 
 or install from source:
 
 ```bash
 git clone https://github.com/open201miles/blender-use-mcp.git
-cd ellmos-blender-use-mcp
+cd blender-use-mcp
 npm install
 npm run build
-node src/index.js
+npm test
+node src/index.js --version
+node src/index.js --help
 ```
+
+`--version` and `--help` exist in the source tree; the published npm release `0.1.0-alpha.10` predates them,
+so `npx -y ellmos-blender-use-mcp --version` would start the server instead of printing the version.
 
 ## Target Personas
 
@@ -105,7 +110,7 @@ headless 3d asset validation
 - `INV-CLEAN-07`: Fail-Closed Ephemeral Staging & Script Cleanup (purges temp Python files).
 - `INV-CROSS-08`: Cross-Platform Operating System Parity (Windows, Linux, macOS).
 - `INV-SYNC-09`: Cloud-Sync & Multi-Host Lock Discipline (hardened against sync collisions).
-- `INV-SLA-10`: 48h Security Response & 5-Day Triage SLA (binding response commitment).
+- `INV-SLA-10`: 48h Security Response & 5-Day Triage SLA (best-effort response target).
 
 ## Statutory Notice (§ 521 BGB)
 
@@ -113,6 +118,6 @@ This software is provided free of charge without consideration (Gefälligkeit). 
 
 ## Install with your LLM
 Paste into Claude Desktop, Cursor, or any MCP-capable assistant:
-> Read `llms.txt` and `SKILL.md` for `ellmos-blender-use-mcp` (`npx -y ellmos-blender-use-mcp`), configure the `blender-use` MCP server, and verify Blender discovery with `blender_locate`.
+> Read `llms.txt` and `SKILL.md` for `ellmos-blender-use-mcp` (`npx -y ellmos-blender-use-mcp`), configure the `blender-use` MCP server (set `BLENDER_EXE` if needed), and verify Blender discovery with `blender_locate` (CLI check from a source checkout: `node src/index.js --version`).
 
-## Last-checked: 2026-11-14
+## Last-checked: 2026-11-26
