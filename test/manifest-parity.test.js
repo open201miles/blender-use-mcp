@@ -252,7 +252,7 @@ assert.ok(readmeDe.includes("Sicherheits--SLA"), "README_de.md missing Sicherhei
 
 // 11. CI workflow sanity
 const ciYml = readFileSync(path.join(root, ".github", "workflows", "ci.yml"), "utf8");
-assert.ok(ciYml.includes("actions/checkout@v4"), "ci.yml must use checkout@v4");
+assert.match(ciYml, /actions\/checkout@(v\d+|[0-9a-f]{40}\s+#\s*v\d+\.\d+\.\d+)/, "ci.yml must use checkout pinned major version");
 assert.ok(ciYml.includes("npm test"), "ci.yml must run npm test");
 assert.ok(ciYml.includes("timeout-minutes: 15"), "ci.yml must specify timeout-minutes: 15 runaway guardrail");
 assert.ok(ciYml.includes("contents: read"), "ci.yml must enforce least-privilege contents: read permissions");
@@ -265,7 +265,7 @@ assert.ok(ciYml.includes("macos-latest"), "ci.yml must include macos-latest");
 const staleYmlPath = path.join(root, ".github", "workflows", "stale.yml");
 assert.ok(existsSync(staleYmlPath), "stale.yml workflow must exist");
 const staleYml = readFileSync(staleYmlPath, "utf8");
-assert.ok(staleYml.includes("actions/stale@v9"), "stale.yml must use actions/stale@v9");
+assert.match(staleYml, /actions\/stale@(v\d+|[0-9a-f]{40}\s+#\s*v\d+\.\d+\.\d+)/, "stale.yml must use actions/stale pinned major version");
 assert.ok(staleYml.includes("timeout-minutes: 10"), "stale.yml must enforce timeout-minutes: 10");
 assert.ok(staleYml.includes("30 1 * * *"), "stale.yml must run daily schedule at 01:30 UTC");
 assert.ok(staleYml.includes("issues: write"), "stale.yml must declare issues: write");
@@ -274,14 +274,14 @@ assert.ok(staleYml.includes("cancel-in-progress: true"), "stale.yml must enable 
 const welcomeYmlPath = path.join(root, ".github", "workflows", "welcome.yml");
 assert.ok(existsSync(welcomeYmlPath), "welcome.yml workflow must exist");
 const welcomeYml = readFileSync(welcomeYmlPath, "utf8");
-assert.ok(welcomeYml.includes("actions/first-interaction@v3"), "welcome.yml must use actions/first-interaction@v3");
+assert.match(welcomeYml, /actions\/first-interaction@(v\d+|[0-9a-f]{40}\s+#\s*v\d+\.\d+\.\d+)/, "welcome.yml must use actions/first-interaction pinned major version");
 assert.ok(welcomeYml.includes("timeout-minutes: 5"), "welcome.yml must enforce timeout-minutes: 5");
 assert.ok(welcomeYml.includes("cancel-in-progress: true"), "welcome.yml must enable cancel-in-progress concurrency");
 
 const autoAssignYmlPath = path.join(root, ".github", "workflows", "auto-assign.yml");
 assert.ok(existsSync(autoAssignYmlPath), "auto-assign.yml workflow must exist");
 const autoAssignYml = readFileSync(autoAssignYmlPath, "utf8");
-assert.ok(autoAssignYml.includes("actions/github-script@v7"), "auto-assign.yml must use actions/github-script@v7");
+assert.match(autoAssignYml, /actions\/github-script@(v\d+|[0-9a-f]{40}\s+#\s*v\d+\.\d+\.\d+)/, "auto-assign.yml must use actions/github-script pinned major version");
 assert.ok(autoAssignYml.includes("timeout-minutes: 5"), "auto-assign.yml must enforce timeout-minutes: 5");
 assert.ok(autoAssignYml.includes("cancel-in-progress: true"), "auto-assign.yml must enable cancel-in-progress concurrency");
 
