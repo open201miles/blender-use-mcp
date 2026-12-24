@@ -34,7 +34,7 @@
 |---|---|---|---|
 | 01 | [Key Capabilities](#sec-01) | [Kernfähigkeiten](#sec-01) | [`#sec-01`](#sec-01) |
 | 02 | [Target Personas & Discoverability](#sec-02) | [Zielgruppen & Auffindbarkeit](#sec-02) | [`#sec-02`](#sec-02) |
-| 03 | [At a glance](#sec-03) | [At a glance](#sec-03) | [`#sec-03`](#sec-03) |
+| 03 | [At a glance](#sec-03) | [Eigenschaften im Überblick](#sec-03) | [`#sec-03`](#sec-03) |
 | 04 | [Architecture & Component Topology](#sec-04) | [Architektur & Komponenten-Topologie](#sec-04) | [`#sec-04`](#sec-04) |
 | 05 | [Headless Verification Lifecycle](#sec-05) | [Headless Verifikations-Lebenszyklus](#sec-05) | [`#sec-05`](#sec-05) |
 | 06 | [Tool Suite & Verification Matrix](#sec-06) | [Werkzeugpalette & Verifikations-Matrix](#sec-06) | [`#sec-06`](#sec-06) |
@@ -75,30 +75,27 @@ An asset-QA tool for game and 3D asset pipelines: verify that an exported FBX ac
 <a id="sec-02"></a>
 <a id="target-personas--discoverability"></a>
 <a id="zielgruppen--auffindbarkeit"></a>
-## 2. Target Personas & High-Intent Discoverability
+<a id="2-target-personas--high-intent-discoverability"></a>
+## 2. Target Personas & Discoverability
 
 ### [PERSONA-01] Indie & AAA Game Technical Artists & 3D Pipeline TDs
 - **Profile:** Technical Artists managing FBX/GLTF asset pipelines for Unreal Engine, Unity, Godot, and custom C++ game engines.
 - **Pain Point:** Exported 3D assets frequently have unapplied rotation (lying on their side in-engine), broken pivot offsets, missing `SM_`/`M_` prefixes, or unassigned materials that slip past manual review.
-- **High-Intent Queries:** `blender fbx reimport verification mcp`, `blender headless asset qa gate`, `automated fbx naming convention check`, `detect unapplied rotation fbx blender`.
 - **How We Solve It:** One-shot structural reimport verification and 4-view visual geometry checks without having to open the Blender GUI.
 
 ### [PERSONA-02] CI/CD Automation & Build Infrastructure Engineers
 - **Profile:** DevOps and Build Engineers responsible for automated asset validation gates in GitHub Actions, GitLab CI, or Jenkins.
 - **Pain Point:** Traditional Blender automation tools require installing graphical add-ons or running interactive background sockets, which fail in headless containerized runners.
-- **High-Intent Queries:** `headless blender asset qa mcp server`, `github actions blender fbx qa gate`, `blender background script ci cd verification`, `blender mcp no add-on no tcp port`.
 - **How We Solve It:** Stateless `blender --background` execution with strict 15-minute runaway timeouts, bounded 8 KB memory tails, zero add-ons, and deterministic JSON exit codes.
 
 ### [PERSONA-03] Autonomous AI Agent Engineers (Claude, Codex, Gemini)
 - **Profile:** Developers deploying autonomous AI coding agents for procedural 3D generation, asset processing, and game prototyping.
 - **Pain Point:** AI agents need to inspect and verify 3D assets without socket leaks, zombie processes, or uncontrolled memory consumption.
-- **High-Intent Queries:** `mcp server fbx mesh material verification`, `ai agent blender 3d asset inspection`, `blender four-view rendering mcp`, `llm tool headless blender`.
 - **How We Solve It:** Native Model Context Protocol (MCP) server with comprehensive [llms.txt](llms.txt) documentation, robust `taskkill /T /F` process tree termination, and fail-closed temporary file cleanup.
 
 ### [PERSONA-04] Enterprise Game Studio Compliance & Security Officers
 - **Profile:** Security Officers and Compliance Managers safeguarding proprietary game IP and development workstations.
 - **Pain Point:** Third-party DCC tools frequently open local network ports, dial remote telemetry servers, or require administrator privileges.
-- **High-Intent Queries:** `offline blender mcp zero egress`, `air gapped 3d asset verification`, `unprivileged blender asset qa`, `zero copyleft mcp tool`.
 - **How We Solve It:** Strict `RunAsInvoker` non-elevation certification, 100% offline zero-egress guarantee, zero runtime telemetry, and Level 1 SBOM with 0% copyleft licenses.
 
 ---
@@ -108,7 +105,7 @@ An asset-QA tool for game and 3D asset pipelines: verify that an exported FBX ac
 <a id="vergleichsmatrix-gegenueber-alternativen"></a>
 ## 3. At a glance
 
-| Invariant / Dimension | [1] `ellmos-blender-use-mcp` |
+| Invariant / Dimension | `ellmos-blender-use-mcp` |
 |---|---|
 | **INV-LOCAL-01: Network & Air-Gap** | **100% Offline / Zero-Egress** (0 network calls) |
 | **INV-HEADLESS-02: Add-on Burden** | **Zero Add-ons** (works out of the box) |

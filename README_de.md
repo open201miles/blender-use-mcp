@@ -33,7 +33,7 @@
 |---|---|---|---|
 | 01 | [Kernfähigkeiten](#sec-01) | [Key Capabilities](#sec-01) | [`#sec-01`](#sec-01) |
 | 02 | [Zielgruppen & Auffindbarkeit](#sec-02) | [Target Personas & Discoverability](#sec-02) | [`#sec-02`](#sec-02) |
-| 03 | [Eigenschaften im Überblick](#sec-03) | [Eigenschaften im Überblick](#sec-03) | [`#sec-03`](#sec-03) |
+| 03 | [Eigenschaften im Überblick](#sec-03) | [At a glance](#sec-03) | [`#sec-03`](#sec-03) |
 | 04 | [Architektur & Komponenten-Topologie](#sec-04) | [Architecture & Component Topology](#sec-04) | [`#sec-04`](#sec-04) |
 | 05 | [Headless Verifikations-Lebenszyklus](#sec-05) | [Headless Verification Lifecycle](#sec-05) | [`#sec-05`](#sec-05) |
 | 06 | [Werkzeugpalette & Verifikations-Matrix](#sec-06) | [Tool Suite & Verification Matrix](#sec-06) | [`#sec-06`](#sec-06) |
@@ -79,25 +79,21 @@ Ein Asset-QA-Werkzeug für Game- und 3D-Asset-Pipelines: prüft, ob eine exporti
 ### [PERSONA-01] Indie- & AAA-Game Technical Artists & 3D-Pipeline TDs
 - **Profil:** Technical Artists, die FBX/GLTF-Asset-Pipelines für Unreal Engine, Unity, Godot oder eigene Game-Engines betreuen.
 - **Problem:** Exportierte 3D-Modelle weisen häufig unvollständige Rotationen auf (liegen auf der Seite im Spiel), besitzen versetzte Drehpunkte, fehlende Präfixe (`SM_`, `M_`) oder nicht zugewiesene Materialien.
-- **Suchbegriffe:** `blender fbx reimport verification mcp`, `blender headless asset qa gate`, `automated fbx naming convention check`, `detect unapplied rotation fbx blender`.
 - **Lösung:** Vollautomatische strukturelle Reimport-Prüfung und 4-Ansichten-Geometrieprüfung ohne Start der grafischen Blender-Oberfläche.
 
 ### [PERSONA-02] CI/CD-Automations- & Build-Infrastruktur-Ingenieure
 - **Profil:** DevOps- und Build-Ingenieure, die automatisierte Prüfschranken in GitHub Actions, GitLab CI oder Jenkins etablieren.
 - **Problem:** Bestehende Blender-Tools erfordern GUI-Add-ons oder Hintergrund-Sockets, die in containerisierten CI-Runnern fehlschlagen.
-- **Suchbegriffe:** `headless blender asset qa mcp server`, `github actions blender fbx qa gate`, `blender background script ci cd verification`, `blender mcp no add-on no tcp port`.
 - **Lösung:** Zustandsloser `blender --background`-Lauf mit 15-Minuten-Timeout-Schranke, 8-KB-Pufferbegrenzung, null Add-ons und deterministischen JSON-Ausgaben.
 
 ### [PERSONA-03] Autonome KI-Agenten-Entwickler (Claude, Codex, Gemini)
 - **Profil:** Entwickler von KI-Coding-Agenten für prozedurale 3D-Generierung, Asset-Verarbeitung und Prototyping.
 - **Problem:** Agenten benötigen verlässliche 3D-Modellprüfungen ohne Socket-Lecks, Zombie-Prozesse oder Speicherwachstum.
-- **Suchbegriffe:** `mcp server fbx mesh material verification`, `ai agent blender 3d asset inspection`, `blender four-view rendering mcp`, `llm tool headless blender`.
 - **Lösung:** Natives Model Context Protocol (MCP) mit strukturierter [llms.txt](llms.txt), Prozessbaum-Terminierung (`taskkill /T /F`) und rückstandsloser Bereinigung.
 
 ### [PERSONA-04] Compliance- & Sicherheitsverantwortliche in Spielestudios
 - **Profil:** Sicherheitsbeauftragte, die firmeneigenes geistiges Eigentum (IP) und Workstations vor Datenabfluss schützen.
 - **Problem:** Externe DCC-Werkzeuge öffnen Netzwerkports, senden Telemetrie oder verlangen Administrationsrechte.
-- **Suchbegriffe:** `offline blender mcp zero egress`, `air gapped 3d asset verification`, `unprivileged blender asset qa`, `zero copyleft mcp tool`.
 - **Lösung:** Zertifizierte unprivilegierte `RunAsInvoker`-Ausführung, 100% Offline-Betrieb ohne Netzwerkverbindungen und 0% Copyleft-Lizenzen im Level 1 SBOM.
 
 ---
