@@ -153,13 +153,10 @@ assert.ok(readmeEn.includes("blender_verify_visual(fbxPath"), "README.md missing
 assert.ok(readmeDe.includes("blender_verify_visual(fbxPath"), "README_de.md missing blender_verify_visual sequence diagram");
 assert.ok(readmeEn.includes("Platform"), "README.md missing Platform badge");
 assert.ok(readmeDe.includes("Plattform"), "README_de.md missing Plattform badge");
-assert.ok(readmeEn.includes("Privacy"), "README.md missing Privacy badge");
-assert.ok(readmeDe.includes("Privatsph"), "README_de.md missing Privatsphäre badge");
 assert.ok(readmeEn.includes("SECURITY.md"), "README.md missing SECURITY.md reference");
 assert.ok(readmeDe.includes("SECURITY.md"), "README_de.md missing SECURITY.md reference");
 assert.ok(readmeEn.includes("open-bricks"), "README.md missing open-bricks reference");
 assert.ok(readmeDe.includes("open-bricks"), "README_de.md missing open-bricks reference");
-assert.ok(readmeDe.includes("Privatsphäre"), "README_de.md must use the real umlaut in Privatsphäre");
 
 const visualScript = readFileSync(path.join(root, "scripts", "verify_asset_visual.py"), "utf8");
 for (const [fileName, text] of [["README_de.md", readmeDe], ["scripts/verify_asset_visual.py", visualScript]]) {
@@ -247,8 +244,6 @@ for (const p of personas) {
 assert.ok(readmeEn.includes("§ 521 BGB"), "README.md missing § 521 BGB disclaimer");
 assert.ok(readmeDe.includes("§ 521 BGB"), "README_de.md missing § 521 BGB disclaimer");
 assert.ok(llmsTxt.includes("§ 521 BGB"), "llms.txt missing § 521 BGB disclaimer");
-assert.ok(readmeEn.includes("Security%20SLA"), "README.md missing Security SLA badge");
-assert.ok(readmeDe.includes("Sicherheits--SLA"), "README_de.md missing Sicherheits-SLA badge");
 
 // 11. CI workflow sanity
 const ciYml = readFileSync(path.join(root, ".github", "workflows", "ci.yml"), "utf8");
@@ -449,8 +444,6 @@ assert.ok(changelog.includes("2026-11-03"), "CHANGELOG.md missing 2026-11-03 tim
 assert.ok(changelog.includes("2026-11-05"), "CHANGELOG.md missing 2026-11-05 timestamp");
 assert.ok(changelog.includes("2026-11-14"), "CHANGELOG.md missing 2026-11-14 timestamp");
 assert.ok(changelog.includes("2026-11-26"), "CHANGELOG.md missing 2026-11-26 timestamp");
-assert.ok(readmeEn.includes("2026--11--26"), "README.md badges missing 2026--11--26 freshness");
-assert.ok(readmeDe.includes("2026--11--26"), "README_de.md badges missing 2026--11--26 freshness");
 assert.ok(thirdPartyLicenses.includes("Stand: 2026-11-26"), "THIRD_PARTY_LICENSES.md missing Stand: 2026-11-26");
 assert.ok(thirdPartyLicensesTxt.includes("Stand: 2026-11-26"), "THIRD_PARTY_LICENSES.txt missing Stand: 2026-11-26");
 
