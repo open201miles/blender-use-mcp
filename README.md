@@ -11,23 +11,18 @@
 [![npm version](https://img.shields.io/npm/v/ellmos-blender-use-mcp.svg)](https://www.npmjs.com/package/ellmos-blender-use-mcp)
 [![npm downloads](https://img.shields.io/npm/dt/ellmos-blender-use-mcp.svg)](https://www.npmjs.com/package/ellmos-blender-use-mcp)
 [![CI](https://github.com/open201miles/blender-use-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/open201miles/blender-use-mcp/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/Tests-5%20Suites%20Passed%20%7C%20100%25-brightgreen.svg)](test/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](https://github.com/open201miles/blender-use-mcp)
-[![Privacy](https://img.shields.io/badge/Privacy-100%25%20Offline%20%7C%20Zero--Egress-success.svg)](SECURITY.md)
 [![Security](https://img.shields.io/badge/Security-Isolated%20Headless%20%7C%20RunAsInvoker-success.svg)](SECURITY.md)
-[![Security SLA](https://img.shields.io/badge/Security%20SLA-48h%20Response%20%7C%205d%20Triage-blue.svg)](SECURITY.md)
 [![Code Style](https://img.shields.io/badge/Code%20Style-Standard%20%2F%20ESM-informational.svg)](package.json)
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-blue.svg)](llms.txt)
 [![Glama](https://img.shields.io/badge/Glama-Listing-blue.svg)](https://glama.ai/mcp/servers/@ellmos-ai/ellmos-blender-use-mcp)
 [![Ecosystem](https://img.shields.io/badge/Ecosystem-ellmos--ai-purple.svg)](https://github.com/ellmos-ai)
 [![Umbrella](https://img.shields.io/badge/Umbrella-open--bricks-blue.svg)](https://github.com/open-bricks)
-[![Verified](https://img.shields.io/badge/Verified-2026--11--26-blue.svg)](test/)
 [![Last-checked](https://img.shields.io/badge/Last--checked-2026--11--26-informational.svg)](llms.txt)
 [![Contributing: Guide](https://img.shields.io/badge/Contributing-Guide-blue.svg)](CONTRIBUTING.md)
-[![Level 1 SBOM](https://img.shields.io/badge/Level%201%20SBOM-Plain--Text%20Audited-brightgreen.svg)](THIRD_PARTY_LICENSES.txt)
 
 ---
 
@@ -39,7 +34,7 @@
 |---|---|---|---|
 | 01 | [Key Capabilities](#sec-01) | [Kernfähigkeiten](#sec-01) | [`#sec-01`](#sec-01) |
 | 02 | [Target Personas & Discoverability](#sec-02) | [Zielgruppen & Auffindbarkeit](#sec-02) | [`#sec-02`](#sec-02) |
-| 03 | [Comparative Matrix vs. Alternatives](#sec-03) | [Vergleichsmatrix gegenüber Alternativen](#sec-03) | [`#sec-03`](#sec-03) |
+| 03 | [At a glance](#sec-03) | [At a glance](#sec-03) | [`#sec-03`](#sec-03) |
 | 04 | [Architecture & Component Topology](#sec-04) | [Architektur & Komponenten-Topologie](#sec-04) | [`#sec-04`](#sec-04) |
 | 05 | [Headless Verification Lifecycle](#sec-05) | [Headless Verifikations-Lebenszyklus](#sec-05) | [`#sec-05`](#sec-05) |
 | 06 | [Tool Suite & Verification Matrix](#sec-06) | [Werkzeugpalette & Verifikations-Matrix](#sec-06) | [`#sec-06`](#sec-06) |
@@ -111,20 +106,20 @@ An asset-QA tool for game and 3D asset pipelines: verify that an exported FBX ac
 <a id="sec-03"></a>
 <a id="comparative-matrix-vs-alternatives"></a>
 <a id="vergleichsmatrix-gegenueber-alternativen"></a>
-## 3. 10-Dimension Comparative Matrix vs. Alternatives
+## 3. At a glance
 
-| Invariant / Dimension | [1] `ellmos-blender-use-mcp` | [2] Interactive Blender MCP (TCP Add-on) | [3] Ad-Hoc Python Scripts | [4] Heavy DCC Suites (Maya / 3ds Max QA) | [5] Cloud SaaS 3D Checkers (Sketchfab) |
-|---|---|---|---|---|---|
-| **INV-LOCAL-01: Network & Air-Gap** | **100% Offline / Zero-Egress** (0 network calls) | Open TCP localhost listener required | Local, but unbounded network access | Local, but heavy license server polling | Remote SaaS upload required (Egress risk) |
-| **INV-HEADLESS-02: Add-on Burden** | **Zero Add-ons** (works out of the box) | Requires Blender add-on installation | No add-on required | Proprietary plugin installations | Web browser or heavy client upload |
-| **INV-SEC-03: Privilege Model** | **Unprivileged RunAsInvoker** (User mode) | User mode, but open socket attack surface | Unrestricted script execution | Administrator/Service installation | SaaS cloud security boundary |
-| **INV-BOUND-04: Memory Bounding** | **Hard Tail Buffer (8 KB - 50 KB max)** | Unbounded GUI session memory | Unbounded console output memory | Unbounded workstation memory footprint | Cloud processing quotas |
-| **INV-INTEG-05: Structured JSON QA** | **Deterministic Machine-Readable JSON** | Text prompt / chat responses | Unstructured stdout prints | XML / propriety log reports | Web dashboard visualization |
-| **INV-VISUAL-06: 4-View Geometry** | **Standardized 4-View Render Pipeline** | Manual GUI eyeball rotation | Requires custom camera scripts | Manual viewport navigation | Single WebGL model viewer |
-| **INV-CLEAN-07: Ephemeral Cleanup** | **Fail-Closed Automated Temp Purge** | Persistent scene state in memory | Leftover .py/.blend scratch files | Heavy project temp directories | Remote cloud storage retention |
-| **INV-CROSS-08: Cross-Platform** | **Windows, Linux, macOS Parity** | Dependent on GUI desktop support | OS-dependent path handling | OS-constrained (primarily Windows) | Platform-independent browser |
-| **INV-SYNC-09: Lock & Sync Defense** | **Multi-Host Lock & Sync Hardened** | Vulnerable to file locking collisions | No lock awareness | Heavy proprietary file locks | No multi-device git discipline |
-| **INV-SLA-10: Security SLA** | **48h Intake / 5d Triage Commitment** | Community best-effort (no SLA) | No formal support | Enterprise support contract required | Generic SaaS ticket queue |
+| Invariant / Dimension | [1] `ellmos-blender-use-mcp` |
+|---|---|
+| **INV-LOCAL-01: Network & Air-Gap** | **100% Offline / Zero-Egress** (0 network calls) |
+| **INV-HEADLESS-02: Add-on Burden** | **Zero Add-ons** (works out of the box) |
+| **INV-SEC-03: Privilege Model** | **Unprivileged RunAsInvoker** (User mode) |
+| **INV-BOUND-04: Memory Bounding** | **Hard Tail Buffer (8 KB - 50 KB max)** |
+| **INV-INTEG-05: Structured JSON QA** | **Deterministic Machine-Readable JSON** |
+| **INV-VISUAL-06: 4-View Geometry** | **Standardized 4-View Render Pipeline** |
+| **INV-CLEAN-07: Ephemeral Cleanup** | **Fail-Closed Automated Temp Purge** |
+| **INV-CROSS-08: Cross-Platform** | **Windows, Linux, macOS Parity** |
+| **INV-SYNC-09: Lock & Sync Defense** | **Multi-Host Lock & Sync Hardened** |
+| **INV-SLA-10: Security SLA** | **48h Intake / 5d Triage Goal** |
 
 ---
 
@@ -516,7 +511,7 @@ The server enforces 10 architectural and runtime invariants to guarantee privacy
 | `INV-CLEAN-07` | **Fail-Closed Ephemeral Staging & Script Cleanup** | Ephemeral Python verification scripts and temporary staging files are unconditionally purged from the filesystem upon completion or failure. |
 | `INV-CROSS-08` | **Cross-Platform Operating System Parity** | Uniform execution and automated discovery across Windows, Linux, and macOS without hardcoded host dependencies. |
 | `INV-SYNC-09` | **Cloud-Sync & Multi-Host Lock Discipline** | Resilient against cloud synchronization conflicts (`*-conflict-*`, `*-CONFLIT-*`) and compliant with canonical multi-agent locks. |
-| `INV-SLA-10` | **48h Security Response & 5-Day Triage SLA** | Formal vulnerability acknowledgment within 48 hours and triage commitment within 5 business days via official coordination channels. |
+| `INV-SLA-10` | **48h Security Response & 5-Day Triage SLA** | Formal vulnerability acknowledgment within 48 hours and triage goal within 5 business days via official coordination channels. |
 
 ---
 
@@ -689,5 +684,5 @@ Distributed under the MIT License. See [LICENSE](LICENSE) and [NOTICE](NOTICE) f
 ### Statutory German Disclaimer (§ 521 BGB Gefälligkeitsrecht)
 This open-source package is provided free of charge without consideration (Gefälligkeit). Under statutory German law (§ 521 BGB), liability for defects in quality and title is strictly limited to intentional misconduct (Vorsatz) and gross negligence (grobe Fahrlässigkeit).
 
-### Security Response Commitment
+### Security Response Goal
 Security vulnerabilities are triaged on a best-effort basis, with a 48-hour response target. Refer to [SECURITY.md](SECURITY.md) for coordinated disclosure guidelines.

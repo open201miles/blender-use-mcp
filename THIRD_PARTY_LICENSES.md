@@ -77,4 +77,4 @@ The package enforces 10 governance and architectural invariants verified during 
 
 ## 7. Statutory Disclaimer & Security SLA
 
-This software is provided free of charge under the MIT License. In accordance with statutory German law (§ 521 BGB Gefälligkeitsrecht), liability for defects in quality and title is strictly limited to intentional misconduct (*Vorsatz*) and gross negligence (*grobe Fahrlässigkeit*). Security inquiries and vulnerability disclosures are managed under a binding 48-hour response SLA (`security@ellmos.ai`, `security@open-bricks.org`, `support@lukasgeiger.com`).
+This software is provided free of charge under the MIT License. In accordance with statutory German law (§ 521 BGB Gefälligkeitsrecht), liability for defects in quality and title is strictly limited to intentional misconduct (*Vorsatz*) and gross negligence (*grobe Fahrlässigkeit*). Security inquiries and vulnerability disclosures are managed under a targeted 48-hour response SLA (`kontakt@lukas-geiger-ai.de`).

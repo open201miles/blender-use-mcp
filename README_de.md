@@ -11,23 +11,17 @@
 [![npm version](https://img.shields.io/npm/v/ellmos-blender-use-mcp.svg)](https://www.npmjs.com/package/ellmos-blender-use-mcp)
 [![npm downloads](https://img.shields.io/npm/dt/ellmos-blender-use-mcp.svg)](https://www.npmjs.com/package/ellmos-blender-use-mcp)
 [![CI](https://github.com/open201miles/blender-use-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/open201miles/blender-use-mcp/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/Tests-5%20Suites%20Passed%20%7C%20100%25-brightgreen.svg)](test/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org/)
 [![Plattform](https://img.shields.io/badge/Plattform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](https://github.com/open201miles/blender-use-mcp)
-[![Privatsphäre](https://img.shields.io/badge/Privatsph%C3%A4re-100%25%20Offline%20%7C%20Zero--Egress-success.svg)](SECURITY.md)
 [![Sicherheit](https://img.shields.io/badge/Sicherheit-Isoliert%20Headless%20%7C%20RunAsInvoker-success.svg)](SECURITY.md)
-[![Sicherheits-SLA](https://img.shields.io/badge/Sicherheits--SLA-48h%20Antwort%20%7C%205T%20Triage-blue.svg)](SECURITY.md)
 [![Code-Stil](https://img.shields.io/badge/Code--Stil-Standard%20%2F%20ESM-informational.svg)](package.json)
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-blue.svg)](llms.txt)
 [![Glama](https://img.shields.io/badge/Glama-Listing-blue.svg)](https://glama.ai/mcp/servers/@ellmos-ai/ellmos-blender-use-mcp)
 [![Ecosystem](https://img.shields.io/badge/Ecosystem-ellmos--ai-purple.svg)](https://github.com/ellmos-ai)
 [![Umbrella](https://img.shields.io/badge/Umbrella-open--bricks-blue.svg)](https://github.com/open-bricks)
-[![Geprüft](https://img.shields.io/badge/Gepr%C3%BCft-2026--11--26-blue.svg)](test/)
-[![Zuletzt geprüft](https://img.shields.io/badge/Zuletzt%20gepr%C3%BCft-2026--11--26-informational.svg)](llms.txt)
 [![Mitwirken: Leitfaden](https://img.shields.io/badge/Mitwirken-Leitfaden-blue.svg)](CONTRIBUTING.md)
-[![Level 1 SBOM](https://img.shields.io/badge/Level%201%20SBOM-Plain--Text%20gepr%C3%BCft-brightgreen.svg)](THIRD_PARTY_LICENSES.txt)
 
 ---
 
@@ -39,7 +33,7 @@
 |---|---|---|---|
 | 01 | [Kernfähigkeiten](#sec-01) | [Key Capabilities](#sec-01) | [`#sec-01`](#sec-01) |
 | 02 | [Zielgruppen & Auffindbarkeit](#sec-02) | [Target Personas & Discoverability](#sec-02) | [`#sec-02`](#sec-02) |
-| 03 | [Vergleichsmatrix gegenüber Alternativen](#sec-03) | [Comparative Matrix vs. Alternatives](#sec-03) | [`#sec-03`](#sec-03) |
+| 03 | [Eigenschaften im Überblick](#sec-03) | [Eigenschaften im Überblick](#sec-03) | [`#sec-03`](#sec-03) |
 | 04 | [Architektur & Komponenten-Topologie](#sec-04) | [Architecture & Component Topology](#sec-04) | [`#sec-04`](#sec-04) |
 | 05 | [Headless Verifikations-Lebenszyklus](#sec-05) | [Headless Verification Lifecycle](#sec-05) | [`#sec-05`](#sec-05) |
 | 06 | [Werkzeugpalette & Verifikations-Matrix](#sec-06) | [Tool Suite & Verification Matrix](#sec-06) | [`#sec-06`](#sec-06) |
@@ -111,20 +105,20 @@ Ein Asset-QA-Werkzeug für Game- und 3D-Asset-Pipelines: prüft, ob eine exporti
 <a id="sec-03"></a>
 <a id="comparative-matrix-vs-alternatives"></a>
 <a id="vergleichsmatrix-gegenueber-alternativen"></a>
-## 3. 10-Dimensionen-Vergleichsmatrix gegenüber Alternativen
+## 3. Eigenschaften im Überblick
 
-| Invariante / Dimension | [1] `ellmos-blender-use-mcp` | [2] Interaktives Blender MCP (TCP-Add-on) | [3] Ad-Hoc Python Skripte | [4] Schwere DCC-Suiten (Maya / 3ds Max) | [5] Cloud SaaS 3D-Prüfer (Sketchfab) |
-|---|---|---|---|---|---|
-| **INV-LOCAL-01: Offline & Air-Gap** | **100% Offline / Zero-Egress** (0 Netzwerkaufrufe) | Erfordert lokalen TCP-Socket-Port | Lokal, aber unkontrollierter Netzzugriff | Schweres Polling von Lizenzservern | SaaS-Upload erforderlich (Datenabfluss-Risiko) |
-| **INV-HEADLESS-02: Add-on-Freiheit** | **Null Add-ons** (funktioniert sofort) | Erfordert Installation von Add-ons | Kein Add-on nötig | Proprietäre Plugins erforderlich | Web-Browser oder Client-Upload |
-| **INV-SEC-03: Rechte-Modell** | **Unprivilegiertes RunAsInvoker** (Benutzermodus) | Benutzermodus, aber offene Angriffsfläche | Unbeschränkte Skriptausführung | Benötigt Administrationsrechte | Cloud-Sicherheitsgrenze |
-| **INV-BOUND-04: Speicher-Grenzen** | **Fester Tail-Puffer (8 KB - 50 KB max)** | Unbegrenzter GUI-Speicherverbrauch | Unbegrenzte Terminal-Ausgaben | Sehr hoher Speicherbedarf | Cloud-Verarbeitungskontingente |
-| **INV-INTEG-05: Strukturiertes JSON** | **Deterministisches maschinenlesbares JSON** | Freitext im Chat-Fenster | Unstrukturierte Konsolenausgaben | Proprietäre XML-/Logberichte | Visualisierung im Web-Dashboard |
-| **INV-VISUAL-06: 4-Ansichten-Prüfung**| **Standardisierte 4-Ansichten-Renders** | Manuelles Drehen im Ansichtsfenster | Erfordert eigene Kamera-Skripte | Manuelle Navigation im Viewport | Einzelner WebGL-Modellbetrachter |
-| **INV-CLEAN-07: Bereinigung** | **Automatisches Löschen aller Temp-Dateien** | Verbleibender Szenenstatus im RAM | Verwaiste Hilfsskripte (.py/.blend) | Große temporäre Projektverzeichnisse | Speicherung auf Cloud-Servern |
-| **INV-CROSS-08: Plattform-Parität** | **Windows, Linux & macOS Parität** | Abhängig von GUI-Desktop-Treibern | Betriebssystem-abhängige Pfade | Meist auf Windows beschränkt | Plattformunabhängiger Browser |
-| **INV-SYNC-09: Sync- & Sperrschutz** | **Schutz vor Dateikonflikten & Sperren** | Anfällig für Schreibkonflikte | Keine Sperrdatei-Erkennung | Proprietäre Dateisperren | Keine Multi-Device-Git-Disziplin |
-| **INV-SLA-10: Sicherheits-SLA** | **48h Antwort- & 5-Tage-Triage-Zusage** | Reiner Community-Support (kein SLA) | Kein formeller Support | Teure Enterprise-Supportverträge | Standard-Ticket-Warteschlange |
+| Invariante / Dimension | [1] `ellmos-blender-use-mcp` |
+|---|---|
+| **INV-LOCAL-01: Offline & Air-Gap** | **100% Offline / Zero-Egress** (0 Netzwerkaufrufe) |
+| **INV-HEADLESS-02: Add-on-Freiheit** | **Null Add-ons** (funktioniert sofort) |
+| **INV-SEC-03: Rechte-Modell** | **Unprivilegiertes RunAsInvoker** (Benutzermodus) |
+| **INV-BOUND-04: Speicher-Grenzen** | **Fester Tail-Puffer (8 KB - 50 KB max)** |
+| **INV-INTEG-05: Strukturiertes JSON** | **Deterministisches maschinenlesbares JSON** |
+| **INV-VISUAL-06: 4-Ansichten-Prüfung**| **Standardisierte 4-Ansichten-Renders** |
+| **INV-CLEAN-07: Bereinigung** | **Automatisches Löschen aller Temp-Dateien** |
+| **INV-CROSS-08: Plattform-Parität** | **Windows, Linux & macOS Parität** |
+| **INV-SYNC-09: Sync- & Sperrschutz** | **Schutz vor Dateikonflikten & Sperren** |
+| **INV-SLA-10: Sicherheits-SLA** | **48h Antwort- & 5-Tage-Triage-Zielfrist** |
 
 ---
 
